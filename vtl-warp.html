@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VTL Warp · Mayron Piccolo</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --paper: #F6F1E7; --panel: #FFFDF8; --ink: #191C20; --ink-soft: #575D66;
+    --line: #E0D8C7; --rule: #191C20;
+    --accent: #A85A0F; --accent-deep: #8A4A0C;
+    --shadow: 0 1px 2px rgba(25,28,32,.05), 0 10px 32px rgba(25,28,32,.08);
+    --serif: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+    --sans: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+  header.site { border-bottom: 1px solid var(--rule); }
+  .head-inner { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
+  .course-tag, .head-note { font-family: var(--sans); font-size: .67rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+  .head-note a { color: var(--ink-soft); }
+  .hero { padding: clamp(28px, 5vw, 56px) 0 clamp(12px, 2vw, 20px); }
+  h1 { font-weight: 700; font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.06; margin: 0 0 14px; letter-spacing: -.01em; text-wrap: balance; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede { max-width: 62ch; color: var(--ink-soft); margin: 0 0 10px; font-size: 1.06rem; }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 0; }
+  .btn { font-family: var(--sans); font-size: .76rem; font-weight: 600; letter-spacing: .03em; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); display: inline-flex; align-items: center; gap: 7px; }
+  .btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); text-decoration: none; }
+  .btn.ghost { background: var(--panel); color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--ink); background: var(--panel); }
+  .app { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); margin: 26px 0 8px; overflow: hidden; }
+  .app iframe { display: block; width: 100%; height: min(1400px, 92vh); border: 0; background: #fff; }
+  .note-line { font-family: var(--sans); font-size: .76rem; color: var(--ink-soft); margin: 10px 0 0; max-width: 80ch; }
+  .note-line strong { color: var(--ink); }
+  section.block { padding: clamp(24px, 4vw, 40px) 0 4px; }
+  .kicker { font-family: var(--sans); font-size: .67rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 6px; color: var(--accent); }
+  h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; margin: 0 0 10px; letter-spacing: -.01em; }
+  .prose { max-width: 68ch; }
+  .prose p { margin: 0 0 12px; }
+  .prose ol { padding-left: 1.2em; margin: 0 0 12px; }
+  .prose li { margin-bottom: 6px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+  footer.site { border-top: 1px solid var(--rule); margin-top: 44px; padding: 20px 0 34px; }
+  footer.site .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--sans); font-size: .72rem; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap head-inner">
+    <span class="course-tag">Research tool · Unlisted</span>
+    <span class="head-note"><a href="index.html">mayronpiccolo.com</a></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Vocal-tract-length <em>warp</em> for mixed recordings</h1>
+    <p class="lede">Separates the vocal line of a recording, scales its spectral envelope so every formant moves from <strong>F</strong> to <strong>α·F</strong> while pitch is held fixed, and remixes it with the untouched accompaniment. Built for perception-experiment stimuli: the <strong>α = 1.00 control</strong> is always rendered, and the achieved formant shift is measured with Praat and reported per item.</p>
+    <div class="row">
+      <a class="btn" href="https://vtl-warp.streamlit.app" target="_blank" rel="noopener">Open the app in a new tab ↗</a>
+      <a class="btn ghost" href="https://github.com/mayronpiccolo/vtl-warp" target="_blank" rel="noopener">Source code</a>
+    </div>
+  </section>
+
+  <div class="app">
+    <iframe src="https://vtl-warp.streamlit.app/?embed=true" title="VTL warp app" loading="lazy" allow="clipboard-write"></iframe>
+  </div>
+  <p class="note-line"><strong>If the frame shows a sleeping app</strong>, press its wake-up button and wait a minute; the free host hibernates after inactivity. The hosted version runs the warp and the formant check but not the separation model: upload an isolated voice, or a mixed recording plus a vocal stem separated elsewhere.</p>
+
+  <section class="block">
+    <p class="kicker">Method</p>
+    <h2>What happens to your file</h2>
+    <div class="prose">
+      <ol>
+        <li><strong>Separation.</strong> The vocal stem is extracted (Demucs, locally); the accompaniment is the residual <code>mix − vocal</code>, so nothing outside the vocal is ever degraded.</li>
+        <li><strong>Decomposition.</strong> WORLD estimates f0, an f0-independent spectral envelope, and aperiodicity for the vocal stem.</li>
+        <li><strong>Warp.</strong> Envelope and aperiodicity are rescaled along the frequency axis by α, the acoustic signature of a vocal tract 1/α as long. Pitch does not move; per-frame envelope energy is held constant.</li>
+        <li><strong>Resynthesis and remix</strong> with the original accompaniment.</li>
+        <li><strong>Check.</strong> Praat tracks F1–F3 before and after; the table reports the median of frame-wise ratios over voiced frames, per formant, against the nominal α. On a synthetic voice the error is within about 2%; on real stems, report the achieved values and exclude flagged items.</li>
+      </ol>
+      <p>Outputs: one audio file per α (α = 1.00 is the control, an identity resynthesis that shares the treatments' artifact floor), the separated stem, and a CSV of achieved shifts.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Mayron Pereira Piccolo Ribeiro · Harvard University</span>
+    <span>Pipeline: Demucs · WORLD · Praat/parselmouth · Streamlit</span>
+  </div>
+</footer>
+</body>
+</html>
