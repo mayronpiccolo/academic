@@ -18,7 +18,7 @@ let hash='#home';const loc={get href(){return 'https://example.github.io/field-n
 const navigator={clipboard:{async writeText(v){navigator.copied=v}}};
 const ctx=vm.createContext({console,URL,URLSearchParams,navigator,document,localStorage:{getItem:()=>saved,setItem:(_,v)=>{saved=v;}},location:loc,window:{scrollTo(){},addEventListener(){}},setInterval:()=>0,clearInterval(){}});
 const run=s=>vm.runInContext(s,ctx);
-for(const f of ['questions.js','extra.js','weekly-items.js','lessons.js','study.js','exam.js','plan.js','topics.js','topic-lessons.js','tracking.js','country-facts.js','stamps.js','rewards.js','challenge.js','app.js'])run(readFileSync(join(root,f),'utf8'));
+for(const f of ['questions.js','extra.js','weekly-items.js','lessons.js','study.js','exam.js','plan.js','topics.js','topic-lessons.js','topic-videos.js','tracking.js','country-facts.js','stamps.js','rewards.js','challenge.js','app.js'])run(readFileSync(join(root,f),'utf8'));
 assert.match(markup,/Choose today’s lesson/);
 assert.equal(run('qs.length'),155);
 assert.equal(run('new Set(qs.map(q=>q.prompt)).size'),155);
@@ -173,20 +173,37 @@ run("location.hash='home';render()");
 assert.match(markup,/Open study passport/);
 console.log("Passed: dashboard links to passport; skipped answers cannot earn practice stamps on reload.");
 
-const {statSync}=require('node:fs');
 const topics=JSON.parse(run('JSON.stringify(CATALOG.map(t=>t.id))'));
 assert.equal(run('Object.keys(TOPIC_LESSONS).length'),topics.length);
+assert.equal(run('Object.keys(TOPIC_VIDEOS).length'),topics.length);
 assert.equal(run('new Set(Object.values(TOPIC_LESSONS).map(row=>row[0])).size'),topics.length);
 for(const id of topics){
  run('location.hash='+JSON.stringify('learn-'+id)+';render()');
  const lesson=JSON.parse(run('JSON.stringify(TOPIC_LESSONS['+JSON.stringify(id)+'])'));
  assert.equal(lesson.length,5);
  lesson.forEach(line=>assert.ok(markup.includes(run('esc('+JSON.stringify(line)+')')),id));
- assert.ok(markup.includes('src="videos/'+id+'.mp4"'),id);
- assert.ok(statSync(join(root,'videos',id+'.mp4')).size>5000,id);
+ const videos=JSON.parse(run('JSON.stringify(TOPIC_VIDEOS['+JSON.stringify(id)+'])'));
+ assert.ok(videos.length,id);
+ for(const [title,provider,url,focus] of videos){
+  const link=new URL(url);
+  assert.equal(link.protocol,'https:',id);
+  assert.notEqual(link.pathname,'/results',id);
+  assert.ok(title && provider && focus,id);
+  assert.ok(markup.includes('href="'+run('esc('+JSON.stringify(url)+')')+'"'),id);
+ }
+ assert.doesNotMatch(markup,/<video|data:video|videos\//);
  assert.match(markup,/Mark lesson studied|Mark as in progress/);
 }
-console.log('Passed: all 60 topic routes render a unique reading, example, video, quick check, and study controls.');
+console.log('Passed: all 60 topic routes render a unique reading, example, video link, quick check, and study controls.');
+
+
+assert.ok(run("Object.values(RESOURCES).every(([,href])=>!href.includes('/details/books/')&&!href.includes('american-government'))"));
+for(let i=0;i<run('LESSONS.length');i++){
+ const href=run('TOPIC_VIDEOS[LESSONS['+i+'].videoTopic][0][2]');
+ run("location.hash='lesson-"+i+"';render()");
+ assert.ok(markup.includes('href="'+run('esc('+JSON.stringify(href)+')')+'"'));
+}
+console.log('Passed: direct public government and open textbook links; legacy lesson buttons use curated videos.');
 
 const beforeChallenge=JSON.stringify(JSON.parse(saved));
 run("location.hash='challenge-36';render()");

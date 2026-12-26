@@ -53,23 +53,14 @@ function openTopicLesson(id,xp=0){
  const content=TOPIC_LESSONS[id],r=studyRecord(id),resource=RESOURCES[t.resource], completed=studyStatus(id)==='Studied';
  const recorded=r.completedOn?'Studied '+dateLabel(r.completedOn):completed?'Marked reviewed in an earlier version':'First opened '+dateLabel(r.openedOn);
  const [concept,example,takeaway,question,answer]=content;
- const embedded=typeof EMBEDDED_TOPIC_VIDEOS!=='undefined';
- const videoPath=embedded?'':'videos/'+id+'.mp4';
- const poster='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420"><rect width="720" height="420" fill="#14242e"/><path d="M0 4H720" stroke="#d5b172" stroke-width="8"/><text x="360" y="181" font-size="28" fill="#f0cf91" font-family="sans-serif" text-anchor="middle">FIELD NOTES</text><text x="360" y="236" font-size="38" fill="#faf6ed" font-family="serif" text-anchor="middle">Topic walkthrough</text></svg>');
+ const picks=TOPIC_VIDEOS[id];
+ const videoCards=picks.map(([title,provider,url,focus])=>'<div class="video-source"><h3>'+esc(title)+'</h3><p>'+esc(focus)+'</p><a class="button secondary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Watch at '+esc(provider)+' ↗</a></div>').join('');
  mount('<section class="session">'+heading(esc(t.title),esc('Study / '+AREAS[t.area]+' / '+t.group))+
  rewardNotice(xp,'Lesson completed. This counts as a study day.')+'<p class="study-context">'+learningBadge(id)+' <span class="meta">'+esc(recorded+(r.practiceSets?' · '+r.practiceSets+' related practice '+(r.practiceSets===1?'set':'sets')+' completed':''))+'</span></p>'+
  '<article class="card topic-reader"><p class="eyebrow">Field Notes lesson</p><h2>What to learn</h2><p>'+esc(concept)+'</p><h2>Worked example</h2><p>'+esc(example)+'</p><div class="topic-tip"><strong>Takeaway</strong><p>'+esc(takeaway)+'</p></div></article>'+
- '<article class="card topic-video"><p class="eyebrow">Follow-up video</p><h2>Watch the walkthrough</h2><p class="meta">A short narrated recap with on-screen text. The lesson above covers the same material.</p>'+
- '<video id="topic-video" controls playsinline preload="none" poster="'+esc(poster)+'" aria-label="'+esc('Video lesson: '+t.title)+'"><source '+(embedded?'':'src="'+esc(videoPath)+'" ')+'type="video/mp4">Your browser cannot play this video. Use the text lesson above.</video></article>'+
+ '<article class="card topic-video"><p class="eyebrow">Follow-up video'+(picks.length>1?'s':'')+'</p><h2>Watch an explanation</h2><p class="meta">Selected from public educational sources. Opens on the publisher’s site in a new tab.</p>'+videoCards+'</article>'+
  '<article class="card"><p class="eyebrow">Quick check</p><h2>Try it without looking</h2><p>'+esc(question)+'</p><details class="study-details"><summary>Reveal answer</summary><p>'+esc(answer)+'</p></details><div class="actions"><a class="button secondary" href="'+esc(resource[1])+'" target="_blank" rel="noopener noreferrer">Further reading: '+esc(resource[0])+' ↗</a></div></article>'+
  '<div class="actions">'+action('complete-topic',completed?'Mark as in progress':'Mark lesson studied',completed?'secondary':'')+action('topic-coach','Practice related questions','secondary')+menuButton('study','Back to Study','secondary')+'</div></section>');
- if(embedded){
-   const video=document.getElementById('topic-video');
-   if(video?.querySelector){
-     const src=video.querySelector('source');
-     src.src='data:video/mp4;base64,'+EMBEDDED_TOPIC_VIDEOS[id];video.load();
-   }
- }
  on('complete-topic',()=>{const earned=setTopicStudied(id,!completed);openTopicLesson(id,earned);document.getElementById('complete-topic')?.focus();});
  on('topic-coach',()=>start('lesson',t.bank,8,0,t.lesson,id));
 }

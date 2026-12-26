@@ -39,7 +39,7 @@ Open the Study Passport from Dashboard, Study, or Progress. Each new XP level un
 
 ## Topic path and tracking
 
-In **Study**, choose **Area → Topic → Open topic lesson**. The dropdown lists all 60 topic-map entries grouped under the official areas. Opening a topic changes it from **Not started** to **In progress**; finishing takes one explicit click on **Mark lesson studied**. Every topic has a dedicated text lesson, a worked example, an inline narrated video with on-screen text, and a quick check. You can move a topic back to In progress without losing related practice history. Study, Topic map, and Progress use the same status. Progress shows recent topics, study dates where available, and a link back to each topic. Earlier manual review marks are retained.
+In **Study**, choose **Area → Topic → Open topic lesson**. The dropdown lists all 60 topic-map entries grouped under the official areas. Opening a topic changes it from **Not started** to **In progress**; finishing takes one explicit click on **Mark lesson studied**. Every topic has a dedicated text lesson, a worked example, a linked public explainer video, and a quick check. You can move a topic back to In progress without losing related practice history. Study, Topic map, and Progress use the same status. Progress shows recent topics, study dates where available, and a link back to each topic. Earlier manual review marks are retained.
 
 ## Topic map
 
@@ -47,7 +47,7 @@ Open **Topic map** to browse 60 high-yield study topics under the three current 
 
 ## Study workflow
 
-- Start on **Study** each study day. Choose an exam area and topic, pick a random topic in that area, randomize both, or choose **Needs more study**. The recommendations use the latest weekly test when available, otherwise recent practice. Read the lesson, play its Field Notes video inline, then try the quick check and related practice. Keep the videos/ folder when deploying. The standalone preview embeds the same videos. Existing broader lessons and external reference links are still available.
+- Start on **Study** each study day. Choose an exam area and topic, pick a random topic in that area, randomize both, or choose **Needs more study**. The recommendations use the latest weekly test when available, otherwise recent practice. Read the lesson, open an existing video from its publisher, then try the quick check and related practice. The videos open on public publisher pages in a new tab and require internet. No subscription is needed for the study readings or videos. OpenStax reading links go straight to the free web text; government references use USAGov or original public sources. No video files are bundled. Existing broader lessons and external reference links are still available.
 - Use the first two study days for short lesson-and-practice blocks. On the third, start with a lesson and set aside a longer block for the **Weekly test**. You can take it on another day instead.
 - The full original simulation has 125 questions: 50 Job Knowledge, 45 English Usage & Comprehension, and 30 Logical Reasoning. Start untimed or choose 35/35/45-minute section timers. The next section’s timer waits for you to continue. No answers are revealed until the end. The report gives overall and area percentages, scores for each topic, specific skills to revisit, and links back to relevant lessons. Later tests reuse items from the bank (155 items), so rising scores aren’t independent predictions of exam success. The official State Department practice test is linked for comparison.
 

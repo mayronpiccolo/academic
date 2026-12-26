@@ -64,7 +64,7 @@ with sync_playwright() as p:
     page.locator("#area").select_option("1")
     expect(page.locator("#lesson-topic").locator("option")).to_have_count(10)
     page.get_by_role("button", name="3. Open topic lesson").click()
-    expect(page.locator("#topic-video")).to_be_visible()
+    expect(page.get_by_role("link", name="Watch at", exact=False).first).to_be_visible()
     expect(page.get_by_text("In progress", exact=True)).to_be_visible()
     page.get_by_role("button", name="Mark lesson studied").click()
     page.reload()

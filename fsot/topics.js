@@ -2,15 +2,17 @@
 // Study outline derived from the public high-level FSOT scope, not an item blueprint.
 const RESOURCES={
  founding:['National Archives: founding documents','https://www.archives.gov/founding-docs'],
- civics:['OpenStax: American Government','https://openstax.org/details/books/american-government-3e'],
- us:['OpenStax: U.S. History','https://openstax.org/details/books/us-history'],
- world:['OpenStax: World History, volume 2','https://openstax.org/details/books/world-history-volume-2'],
- early:['OpenStax: World History, volume 1','https://openstax.org/details/books/world-history-volume-1'],
+ civics:['USAGov: Branches of the U.S. government','https://www.usa.gov/branches-of-government'],
+ lawmaking:['USAGov: How laws are made','https://www.usa.gov/how-laws-are-made'],
+ voting:['USAGov: How the president is elected','https://www.usa.gov/election'],
+ us:['OpenStax: U.S. History','https://openstax.org/books/us-history/pages/1-introduction'],
+ world:['OpenStax: World History, volume 2','https://openstax.org/books/world-history-volume-2/pages/1-introduction'],
+ early:['OpenStax: World History, volume 1','https://openstax.org/books/world-history-volume-1/pages/1-introduction'],
  maps:['U.S. Department of State: country and area information','https://www.state.gov/countries-areas/'],
  un:['United Nations: main bodies','https://www.un.org/en/about-us/main-bodies'],
- econ:['OpenStax: Principles of Economics','https://openstax.org/details/books/principles-economics-3e'],
- math:['OpenStax: Prealgebra','https://openstax.org/details/books/prealgebra-2e'],
- stat:['OpenStax: Introductory Statistics','https://openstax.org/details/books/introductory-statistics-2e'],
+ econ:['OpenStax: Principles of Economics','https://openstax.org/books/principles-economics-3e/pages/1-introduction'],
+ math:['OpenStax: Prealgebra','https://openstax.org/books/prealgebra-2e/pages/1-introduction'],
+ stat:['OpenStax: Introductory Statistics','https://openstax.org/books/introductory-statistics-2e/pages/1-introduction'],
  english:['Purdue OWL: general writing','https://owl.purdue.edu/owl/general_writing/index.html'],
  official:['U.S. Department of State: official practice FSOT','https://careers.state.gov/fso-practice-test-main-instructions/']
 };
@@ -19,11 +21,11 @@ const TOPIC_GROUPS=[
 ['constitution','Founding documents and constitutional principles','Compare the Declaration, Articles of Confederation, Constitution, and Bill of Rights. Distinguish a declaration of principles from an enforceable rule.','founding',1],
 ['branches','Branches, checks, and balances','Match Congress, the executive, and the federal courts to their primary powers. Be able to explain vetoes, overrides, confirmation, impeachment, and judicial review.','civics',1],
 ['federalism','Federalism and levels of government','Distinguish federal, state, municipal, and shared authority. Explain reserved powers and what happens when a valid federal law conflicts with state law.','civics',1],
-['congress','Congress, lawmaking, and oversight','Trace a bill from committee to enactment. Contrast the House and Senate on revenue bills, impeachment, trial, confirmation, and treaties.','civics',1],
+['congress','Congress, lawmaking, and oversight','Trace a bill from committee to enactment. Contrast the House and Senate on revenue bills, impeachment, trial, confirmation, and treaties.','lawmaking',1],
 ['executive','Presidency, agencies, and foreign affairs','Know the difference between executive administration, an executive order, legislation, and a treaty. Compare presidential and congressional roles in diplomacy and war powers.','civics',1],
 ['courts','Federal courts and judicial interpretation','Know trial versus appellate jurisdiction, federal versus state courts, and how judicial review works. Separate a court decision from a statute or regulation.','civics',1],
 ['rights','Civil rights, liberties, and amendments','Review speech, religion, search and seizure, due process, equal protection, and voting rights. Recognize the Reconstruction amendments and how civil rights differ from civil liberties.','founding',1],
-['elections','Elections, parties, and participation','Review primaries, general elections, the Electoral College, congressional representation, and how parties and interest groups influence policy.','civics'],
+['elections','Elections, parties, and participation','Review primaries, general elections, the Electoral College, congressional representation, and how parties and interest groups influence policy.','voting'],
 ['public-policy','Institutions, budgets, and public policy','Distinguish authorization from appropriation, and know where local, state, and federal actors fit in implementing public policy.','civics']
 ]},
 {area:0,name:'U.S. history and society',bank:'Civics & U.S. history',rows:[

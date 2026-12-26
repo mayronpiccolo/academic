@@ -58,9 +58,10 @@ function study(){
 }
 function openLesson(idx){
  const l=LESSONS[idx];if(!l){nav('study');return;}
+ const [videoTitle,videoProvider,videoURL,watch]=TOPIC_VIDEOS[l.videoTopic][0];
  mount('<section class="session">'+heading(esc(l.title),esc(AREAS[areaOf(l.topic)]+' / '+l.topic),esc(l.time)+' · Then watch the follow-up video and try the topic practice.')+
  '<article class="card">'+l.blocks.filter(x=>x[0]!=='Answer').map(([h,s])=>'<h2>'+esc(h)+'</h2><p>'+esc(s)+'</p>').join('')+'<details><summary>Check your answer</summary><p>'+esc(l.blocks.find(x=>x[0]==='Answer')[1])+'</p></details></article>'+
- '<article class="card lesson-video"><p class="eyebrow">Follow-up video</p><h2>'+esc(l.video)+'</h2><p>'+esc(l.watch)+'</p><a class="button secondary" target="_blank" rel="noopener noreferrer" href="'+esc(l.url)+'">Watch at '+esc(l.provider)+' ↗</a></article>'+
+ '<article class="card lesson-video"><p class="eyebrow">Follow-up video</p><h2>'+esc(videoTitle)+'</h2><p>'+esc(watch)+'</p><a class="button secondary" target="_blank" rel="noopener noreferrer" href="'+esc(videoURL)+'">Watch at '+esc(videoProvider)+' ↗</a></article>'+
  '<div class="actions">'+action('lesson-done','Finish lesson and practice')+menuButton('study','Choose a different topic','secondary')+'</div></section>');
  on('lesson-done',()=>start('lesson',l.topic,8,0,idx));
 }

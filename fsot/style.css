@@ -41,4 +41,5 @@ select,input[type=number]{font:inherit;padding:.4rem;border:1px solid var(--line
 .topic-reader h2:not(:first-of-type){margin-top:1.4rem}
 .topic-tip{border-left:3px solid #a87631;padding:.65rem 1rem;background:#f4efe4;color:#241e16}
 .topic-tip p{margin:.25rem 0 0}
-.topic-video video{display:block;width:100%;aspect-ratio:12/7;max-height:70vh;background:#172632;border-radius:.5rem}
+.topic-video .video-source{border-top:1px solid #d4cbb7;margin-top:1rem;padding-top:.75rem}
+.topic-video .video-source h3{margin:.1rem 0 .4rem}
